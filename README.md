@@ -1,67 +1,113 @@
-# HTML Fundamentals Assignment
+# HTML & CSS Fundamentals Assignment
 
-This project contains four beginner HTML pages covering lists and text formatting, a course information table, a student registration form, and multimedia elements. It is built with HTML only; there are no CSS stylesheets or JavaScript files.
+This repository contains beginner-friendly HTML and CSS practice tasks completed as part of my full-stack development training.
 
-## Project structure
+The assignment is organized into two sections: **HTML Fundamentals (Tasks 1–4)** and **CSS Fundamentals (Tasks 1–2)**.
+
+## 📁 Project Structure
 
 ```text
-HTML-Tasks/
+DotNet-FullStack-30Days/
+│
 ├── README.md
-├── task-1-lists.html
-├── task-2-table.html
-├── task-3-registration-form.html
-└── task-4-multimedia.html
+│
+├── HTML-Fundamentals/
+│   ├── task-1-lists.html
+│   ├── task-2-table.html
+│   ├── task-3-registration-form.html
+│   └── task-4-multimedia.html
+│
+└── CSS-Fundamentals/
+    ├── task-1-css-text-properties.html
+    └── task-2-css-selectors.html
 ```
 
-## Tasks
+## 1. HTML Fundamentals
 
-### Task 1 – Lists and text formatting
+### Task 1 – Lists and Text Formatting
+File: `HTML-Fundamentals/task-1-lists.html`
 
-`task-1-lists.html` demonstrates ordered, unordered, description, and nested lists, along with HTML text-formatting elements such as `<strong>`, `<em>`, `<sub>`, `<sup>`, and `<mark>`.
+- Ordered, unordered, description, and nested lists.
+- HTML text-formatting elements.
+- Headings and structured content.
 
-### Task 2 – Student course table
+### Task 2 – Student Course Table
+File: `HTML-Fundamentals/task-2-table.html`
 
-`task-2-table.html` presents four courses with course images, headings, course details, and fees. It uses `<thead>`, `<tbody>`, `<tfoot>`, and `colspan`, and displays the total course fees.
+- Student course information displayed in a table.
+- `<thead>`, `<tbody>`, and `<tfoot>`.
+- `rowspan`, `colspan`, `<colgroup>`, and `<col>`.
+- Images inside table cells.
 
-The course images are loaded from `placehold.co`, so an internet connection is needed to display them.
+### Task 3 – Student Registration Form
+File: `HTML-Fundamentals/task-3-registration-form.html`
 
-### Task 3 – Student registration form
+- Personal, account, and educational information fields.
+- Labels, fieldsets, and legends.
+- Text inputs, password inputs, radio buttons, and checkboxes.
+- Dropdowns, textarea, and submit/reset buttons.
 
-`task-3-registration-form.html` includes personal, account, and educational information fields. It demonstrates labels, fieldsets, legends, text inputs, password inputs, radio buttons, checkboxes, dropdowns, a textarea, and submit/reset buttons.
+### Task 4 – Multimedia Gallery
+File: `HTML-Fundamentals/task-4-multimedia.html`
 
-### Task 4 – Multimedia gallery
+- Images with song titles.
+- Audio and video players with controls.
+- YouTube video embeds using iframes.
+- Google Maps embed.
 
-`task-4-multimedia.html` contains two images with song titles, two audio players with controls, two video players with controls, two YouTube iframe embeds, and one Google Maps iframe embed.
+## 2. CSS Fundamentals
 
-## HTML concepts practiced
+### Task 1 – Text Properties and Colors
+File: `CSS-Fundamentals/task-1-css-text-properties.html`
 
-- HTML document structure, page titles, and UTF-8 character encoding
-- Headings, paragraphs, and text-formatting elements
-- Ordered, unordered, description, and nested lists
-- Tables with header, body, and footer sections; table cells spanning columns
-- Forms, labels, fieldsets, legends, and common input types
-- Images with alternative text, audio and video with controls, and embedded content using iframes
+Demonstrates CSS text styling and color properties, including:
 
-## Run the pages
+- Text color and background color.
+- Font family, size, weight, and style.
+- Text alignment, decoration, and transformation.
+- Letter spacing, word spacing, and text shadow.
+- Named colors, HEX, RGB, RGBA, HSL, and HSLA color formats.
 
-To view a page directly, open its HTML file in a web browser. Alternatively, to use Visual Studio Code:
+### Task 2 – CSS Selectors
+File: `CSS-Fundamentals/task-2-css-selectors.html`
 
-1. Open this project folder in Visual Studio Code.
-2. Install the **Live Server** extension if it is not already installed.
-3. In the Explorer, right-click the HTML page you want to view and select **Open with Live Server**.
-4. Choose any of the pages:
-   - `task-1-lists.html`
-   - `task-2-table.html`
-   - `task-3-registration-form.html`
-   - `task-4-multimedia.html`
+Demonstrates different types of CSS selectors:
 
-Live Server opens the page in your default browser and refreshes it when you save changes.
+- Universal, element, ID, class, and grouping selectors.
+- Descendant, child, adjacent sibling, and general sibling selectors.
+- Attribute selectors.
+- Pseudo-classes such as `:hover`, `:focus`, `:first-child`, `:last-child`, and `:nth-child()`.
+- Pseudo-elements such as `::before`, `::after`, `::first-letter`, and `::first-line`.
 
-## Current limitations
+## Concepts Practiced
 
-- The registration form has no server-side submission destination or data storage. Its submit button does not register or save a student.
-- The form does not compare the password and confirmation fields; both are required inputs, but matching is not checked.
-- No extra validation beyond the HTML `required` and input-type behavior is implemented.
-- The course images are external placeholders rather than project-owned image files.
-- The images, audio, video, YouTube embeds, and Google Maps embed in `task-4-multimedia.html` use external sources and may require an internet connection or depend on those providers remaining available.
-- Task 1 retains legacy presentation elements such as `<center>` and `<marquee>` from the existing assignment. They are not modern HTML practices and have not been replaced with CSS.
+- HTML document structure and semantic organization.
+- Lists, tables, forms, and multimedia elements.
+- CSS selectors and selector relationships.
+- Text styling and color representation.
+- Pseudo-classes and pseudo-elements.
+- Organizing assignments into separate folders.
+
+## How to Run
+
+1. Clone or download this repository.
+2. Open the project folder in Visual Studio Code.
+3. Open the required HTML file.
+4. Right-click and select **Open with Live Server** (if the Live Server extension is installed).
+5. The page opens in your default browser.
+
+You can also open any HTML file directly in a web browser.
+
+## Current Limitations
+
+- The registration form does not have a server-side submission destination or data storage.
+- Password and confirmation fields are not compared.
+- Form validation uses built-in HTML input validation only.
+- Some images and multimedia content rely on external sources and an internet connection.
+- The HTML assignment includes legacy presentation elements such as `<center>` and `<marquee>`.
+
+---
+
+**Repository:** [DotNet-FullStack-30Days](https://github.com/KommanaboyinaPapa/DotNet-FullStack-30Days)
+
+**Author:** Kommanaboyina Papa
