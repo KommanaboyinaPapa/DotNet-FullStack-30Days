@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Information - CSS Selectors</title>
+
+    <style>
+
+        /* 1. Universal Selector */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f5fa;
+            color: #333;
+            padding: 25px;
+        }
+
+        /* 2. Element Selector */
+        p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        /* 3. ID Selector */
+        #main-heading {
+            color: #174ea6;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* 4. Class Selector */
+        .course-card {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        /* 5. Grouping Selector */
+        h1, p {
+            font-family: Arial, sans-serif;
+        }
+
+        /* 6. Descendant Selector */
+        div p {
+             color: #1565c0;
+        }
+
+        /* 7. Child Selector */
+        div > p {
+            font-weight: bold;
+        }
+
+        /* 8. Adjacent Sibling Selector */
+        h2 + p {
+            color: #e65100;
+            font-style: italic;
+        }
+
+        /* 9. General Sibling Selector */
+        h2 ~ p {
+            text-decoration: underline;
+        }
+
+        /* 10. Attribute Selector */
+        input[type="text"] {
+            border: 2px solid #2196f3;
+            background-color: #f0f8ff;
+        }
+
+        /* Pseudo-class Selectors */
+
+        /* :hover */
+        button:hover {
+            background-color: #0d47a1;
+            color: white;
+            cursor: pointer;
+        }
+
+        a:hover {
+            color: #e65100;
+        }
+
+        /* :focus */
+        input:focus {
+            outline: 2px solid #2196f3;
+            background-color: #fffde7;
+        }
+
+        /* :first-child */
+        .course-list li:first-child {
+            color: green;
+            font-weight: bold;
+        }
+
+        /* :last-child */
+        .course-list li:last-child {
+            color: red;
+            font-weight: bold;
+        }
+
+        /* :nth-child() */
+        .course-list li:nth-child(2) {
+            color: purple;
+            font-weight: bold;
+        }
+
+        /* Pseudo-elements */
+
+        /* ::first-letter */
+        .intro::first-letter {
+            font-size: 30px;
+            color: #d32f2f;
+            font-weight: bold;
+        }
+
+        /* ::first-line */
+        .intro::first-line {
+            color: #1565c0;
+        }
+
+        /* ::before */
+        .course-card h2::before {
+            content: "★ ";
+            color: orange;
+        }
+
+        /* ::after */
+        .course-card h2::after {
+            content: " ✓";
+            color: green;
+        }
+
+        /* Form and Button Styling */
+        .registration {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        input {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background-color: #1976d2;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        a {
+            color: #1565c0;
+            text-decoration: none;
+        }
+
+        .student-details {
+            background-color: #e8f5e9;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1 id="main-heading">COURSE INFORMATION</h1>
+
+    <!-- Course Description -->
+    <div class="course-card description-box">
+
+        <h2>About Our Courses</h2>
+
+        <p class="intro">
+            Welcome to our learning platform.
+            We provide courses to improve your technical knowledge.
+        </p>
+
+        <p>
+            Our courses include practical sessions and project-based learning.
+        </p>
+
+        <div>
+            <p>
+                Students can learn through hands-on activities
+                and real-world examples.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Course List -->
+    <div class="course-card">
+
+        <h2>Available Courses</h2>
+
+        <ul class="course-list">
+            <li>Java Programming</li>
+            <li>Python Programming</li>
+            <li>Web Development</li>
+            <li>Database Management</li>
+            <li>Artificial Intelligence</li>
+        </ul>
+
+    </div>
+
+    <!-- Student Details -->
+    <div class="student-details">
+
+        <h2>Student Details</h2>
+
+        <p>Name: Papa Kommanaboyina</p>
+        <p>Department: Artificial Intelligence and Data Science</p>
+        <p>Graduation Year: 2027</p>
+
+    </div>
+
+    <!-- Registration Form -->
+    <div class="registration">
+
+        <h2>Course Registration</h2>
+
+        <form>
+            <label for="student-name">Student Name:</label>
+            <input type="text" id="student-name" name="studentName" placeholder="Enter your name" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+            <label for="course">Choose Course:</label>
+            <input type="text" id="course" name="course" placeholder="Enter course name" required>
+
+            <button type="submit">Register Now</button>
+
+        </form>
+
+    </div>
+
+    <!-- Useful Links -->
+    <div class="course-card">
+
+        <h2>Useful Links</h2>
+
+        <p>
+            Visit
+            <a href="https://www.w3schools.com/css/" target="_blank">
+                W3Schools CSS Tutorial
+            </a>
+            to learn more about CSS.
+        </p>
+
+    </div>
+
+</body>
+</html>
