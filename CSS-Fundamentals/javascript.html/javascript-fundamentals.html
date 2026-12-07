@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Fundamentals</title>
+</head>
+
+<body>
+
+    <h1>JAVASCRIPT FUNDAMENTALS</h1>
+    <h2>Introduction, Tokens, Variables and Data Types</h2>
+
+    <hr>
+
+    <h2>1. JavaScript Introduction</h2>
+
+    <script>
+
+
+        // Dynamic typing
+        let value = 100;
+        console.log(value);
+
+        value = "Hello JavaScript";
+        console.log(value);
+
+        // Single call stack demonstration
+        console.log("First");
+        console.log("Second");
+        console.log("Third");
+
+    </script>
+
+    <hr>
+
+    <h2>2. JavaScript Implementations</h2>
+
+    <!-- Inline JavaScript -->
+    <button onclick="alert('Inline JavaScript')">
+        Inline JavaScript
+    </button>
+
+    <!-- Internal JavaScript -->
+    <script>
+        console.log("Internal JavaScript");
+    </script>
+
+    <!-- External JavaScript example:
+         <script src="script.js"></script>
+    -->
+
+    <hr>
+
+    <h2>3. JavaScript Tokens</h2>
+
+    <script>
+
+        console.log("===== JAVASCRIPT TOKENS =====");
+
+        // 1. Identifiers
+        let studentName = "Papa";
+        let studentAge = 21;
+
+        console.log(studentName);
+        console.log(studentAge);
+
+        // 2. Keywords
+        let role = "Java Developer";
+
+        if (studentAge >= 18) {
+            console.log("Eligible");
+        }
+
+        // 3. Literals
+        let name = "Papa";       // String literal
+        let age = 21;             // Numeric literal
+        let isStudent = true;     // Boolean literal
+
+        console.log(name, age, isStudent);
+
+        // 4. Operators
+
+        // Arithmetic
+        console.log(10 + 20);
+        console.log(10 - 5);
+        console.log(10 * 5);
+        console.log(10 / 5);
+        console.log(10 % 3);
+        console.log(2 ** 3);
+
+        // Logical
+        console.log(true && false);
+        console.log(true || false);
+        console.log(!true);
+
+        // Assignment
+        let a = 10;
+        a += 5;
+        console.log(a);
+
+        // Relational / Comparison
+        console.log(10 > 5);
+        console.log(10 < 5);
+        console.log(10 == "10");
+        console.log(10 === "10");
+        console.log(10 !== "10");
+
+        // Bitwise
+        console.log(5 & 1);
+        console.log(5 | 1);
+        console.log(5 ^ 1);
+
+        // Shift
+        console.log(5 << 1);
+        console.log(5 >> 1);
+
+        // Unary
+        let count = 10;
+        count++;
+        console.log(count);
+        count--;
+        console.log(count);
+
+        // Ternary
+        let result = age >= 18 ? "Adult" : "Minor";
+        console.log(result);
+
+        // 5. Separators
+        let marks = [90, 80, 70];
+
+        let student = {
+            name: "Papa",
+            age: 21
+        };
+
+        console.log(marks[0]);
+        console.log(student.name);
+
+        // 6. Comments
+        // Single-line comment
+
+        /*
+            Multi-line comment
+            Used to explain code
+        */
+
+    </script>
+
+    <hr>
+
+    <h2>4. Variables</h2>
+
+    <script>
+
+        console.log("===== VARIABLES =====");
+
+        // 1. Declaration
+        let college;
+
+        // 2. Initialization
+        college = "SRGEC";
+
+        // 3. Utilization
+        console.log(college);
+
+        // 4. Redeclaration using var
+        var employee = "Ravi";
+        var employee = "Sita";
+
+        console.log(employee);
+
+        // 5. Reinitialization / Reassignment
+        let salary = 25000;
+        salary = 30000;
+
+        console.log(salary);
+
+    </script>
+
+    <hr>
+
+    <h2>5. var, let and const</h2>
+
+    <script>
+
+        // var
+        var city = "Vijayawada";
+        var city = "Chirala";
+        city = "Gudlavalleru";
+
+        console.log("var:", city);
+
+        // let
+        let branch = "CSE";
+        branch = "AI & DS";
+
+        console.log("let:", branch);
+
+        // const
+        const PI = 3.14;
+
+        console.log("const:", PI);
+
+        // Block scope
+        {
+            let blockName = "JavaScript";
+            const blockAge = 21;
+
+            console.log(blockName);
+            console.log(blockAge);
+        }
+
+        // var is not block-scoped
+        {
+            var course = "Full Stack";
+        }
+
+        console.log(course);
+
+    </script>
+
+    <hr>
+
+    <h2>6. Hoisting</h2>
+
+    <script>
+
+        console.log("===== HOISTING =====");
+
+        // var hoisting
+        console.log(varValue);
+
+        var varValue = 100;
+
+        // let and const are hoisted but remain in TDZ
+        // Accessing before declaration causes ReferenceError.
+
+        let letValue = 200;
+        const constValue = 300;
+
+        console.log(letValue);
+        console.log(constValue);
+
+    </script>
+
+    <hr>
+
+    <h2>7. Primitive Data Types</h2>
+
+    <script>
+
+        console.log("===== PRIMITIVE DATA TYPES =====");
+
+        // 1. Number
+        let numberValue = 100;
+        console.log(numberValue);
+        console.log(typeof numberValue);
+
+        // 2. String
+        let stringValue = "JavaScript";
+        console.log(stringValue);
+        console.log(typeof stringValue);
+
+        // 3. Boolean
+        let booleanValue = true;
+        console.log(booleanValue);
+        console.log(typeof booleanValue);
+
+        // 4. Undefined
+        let undefinedValue;
+        console.log(undefinedValue);
+        console.log(typeof undefinedValue);
+
+        // 5. Null
+        let nullValue = null;
+        console.log(nullValue);
+        console.log(typeof nullValue);
+
+        // 6. BigInt
+        let bigIntValue = 12345678901234567890n;
+        console.log(bigIntValue);
+        console.log(typeof bigIntValue);
+
+        // 7. Symbol
+        let symbolValue = Symbol("id");
+        console.log(symbolValue);
+        console.log(typeof symbolValue);
+
+    </script>
+
+    <hr>
+
+    <h2>8. Non-Primitive Data Types</h2>
+
+    <script>
+
+        console.log("===== NON-PRIMITIVE DATA TYPES =====");
+
+        // 1. Array - Literal way
+        let fruits = ["Apple", "Mango", "Orange"];
+
+        console.log(fruits);
+        console.log(fruits[0]);
+
+        // Array - Constructor way
+        let numbers = new Array(10, 20, 30);
+
+        console.log(numbers);
+
+        // Array Inbuilt Methods
+        fruits.push("Banana");
+        console.log(fruits);
+
+        fruits.pop();
+        console.log(fruits);
+
+        fruits.unshift("Grapes");
+        console.log(fruits);
+
+        fruits.shift();
+        console.log(fruits);
+
+        console.log(fruits.indexOf("Mango"));
+        console.log(fruits.includes("Apple"));
+        console.log(fruits.slice(0, 2));
+
+        // 2. Object
+        let studentDetails = {
+            name: "Papa",
+            age: 21,
+            branch: "AI & DS"
+        };
+
+        console.log(studentDetails);
+        console.log(studentDetails.name);
+        console.log(studentDetails["age"]);
+
+        // 3. Function
+        function add(a, b) {
+            return a + b;
+        }
+
+        console.log(add(10, 20));
+
+    </script>
+
+    <hr>
+
+    <h2>9. typeof Operator</h2>
+
+    <script>
+
+        console.log("===== TYPEOF OPERATOR =====");
+
+        console.log(typeof 100);
+        console.log(typeof "Hello");
+        console.log(typeof true);
+        console.log(typeof undefined);
+        console.log(typeof null);
+        console.log(typeof 100n);
+        console.log(typeof Symbol());
+
+        console.log(typeof []);
+        console.log(typeof {});
+        console.log(typeof function(){});
+
+        let arrayCheck = [10, 20, 30];
+
+        console.log(Array.isArray(arrayCheck));
+
+    </script>
+
+    <hr>
+
+    <h2>10. Primitive vs Non-Primitive</h2>
+
+    <script>
+
+        console.log("===== VALUE VS REFERENCE =====");
+
+        // Primitive comparison
+        let x = 10;
+        let y = 10;
+
+        console.log(x === y); // true
+
+        // Array reference comparison
+        let arr1 = [10, 20];
+        let arr2 = [10, 20];
+
+        console.log(arr1 === arr2); // false
+
+    </script>
+
+    <hr>
+
+    <h2>JavaScript Fundamentals Completed</h2>
+
+    <p>Open Browser Console using F12 to view all outputs.</p>
+
+</body>
+</html>
