@@ -1,110 +1,88 @@
-# HTML & CSS Fundamentals Assignment
+# HTML, CSS, JavaScript, and TypeScript Learning Tasks
 
-This repository contains beginner-friendly HTML and CSS practice tasks completed as part of my full-stack development training.
+This repository organizes frontend learning exercises by technology. The Student Portal is kept as a separate, complete browser project.
 
-The assignment is organized into two sections: **HTML Fundamentals (Tasks 1–4)** and **CSS Fundamentals (Tasks 1–2)**.
-
-## 📁 Project Structure
+## Repository structure
 
 ```text
-DotNet-FullStack-30Days/
-│
+HTML-Tasks/
 ├── README.md
-│
-├── HTML-Fundamentals/
-│   ├── task-1-lists.html
-│   ├── task-2-table.html
-│   ├── task-3-registration-form.html
-│   └── task-4-multimedia.html
-│
-└── CSS-Fundamentals/
-    ├── task-1-css-text-properties.html
-    └── task-2-css-selectors.html
+├── HTML/
+│   ├── Basics/
+│   │   ├── task-1-lists.html
+│   │   └── task-2-table.html
+│   ├── Forms/
+│   │   └── task-3-registration-form.html
+│   └── Practice/
+│       └── task-4-multimedia.html
+├── CSS/
+│   └── Fundamentals/
+│       ├── task-1-css-text-properties.html
+│       ├── task-2-css-selectors.html
+│       ├── task-2-css-selectors-variant.html
+│       ├── task-3-display-properties.html
+│       ├── task-4-flexbox.html
+│       ├── task-5-grid.html
+│       └── task-6-transform-animation-media.html
+├── JavaScript/
+│   ├── Fundamentals/
+│   │   ├── array-higher-order-methods.js
+│   │   ├── index.html
+│   │   └── javascript-fundamentals.html
+│   └── Advanced/
+│       ├── Error-Handling/
+│       │   └── error-handling.js
+│       ├── Fetch-API/
+│       │   ├── fetch-api.js
+│       │   ├── index.html
+│       │   ├── products.html
+│       │   └── products.js
+│       ├── Modules/
+│       │   ├── app.js
+│       │   └── math.js
+│       └── Promise/
+│           └── promise.js
+├── TypeScript/
+│   └── Data-Types/
+│       ├── datatypes.ts
+│       └── JavaScript-Output/
+│           └── datatypes.js
+└── Projects/
+    └── Student-Portal/
+        ├── index.html
+        ├── script.js
+        └── style.css
 ```
 
-## 1. HTML Fundamentals
+Only topic folders with relevant exercises are included; empty categories such as DOM or TypeScript Advanced were not created.
 
-### Task 1 – Lists and Text Formatting
-File: `HTML-Fundamentals/task-1-lists.html`
+## HTML and CSS exercises
 
-- Ordered, unordered, description, and nested lists.
-- HTML text-formatting elements.
-- Headings and structured content.
+HTML examples cover lists and text formatting, student course tables, registration forms, and multimedia elements. CSS assignments cover text and color properties, selectors, display behavior, Flexbox, Grid, transforms, animations, and media queries.
 
-### Task 2 – Student Course Table
-File: `HTML-Fundamentals/task-2-table.html`
+Both CSS selector assignments are preserved. The variant has a small difference in the registration input markup.
 
-- Student course information displayed in a table.
-- `<thead>`, `<tbody>`, and `<tfoot>`.
-- `rowspan`, `colspan`, `<colgroup>`, and `<col>`.
-- Images inside table cells.
+The table and multimedia exercises use remote images, audio, video, and embeds, so those resources require an internet connection.
 
-### Task 3 – Student Registration Form
-File: `HTML-Fundamentals/task-3-registration-form.html`
+## JavaScript exercises
 
-- Personal, account, and educational information fields.
-- Labels, fieldsets, and legends.
-- Text inputs, password inputs, radio buttons, and checkboxes.
-- Dropdowns, textarea, and submit/reset buttons.
+`JavaScript/Fundamentals/` contains introductory examples and higher-order array methods. The advanced exercises are grouped by Promise, Fetch API, error handling, and modules. The HTML pages are kept beside the JavaScript files they load.
 
-### Task 4 – Multimedia Gallery
-File: `HTML-Fundamentals/task-4-multimedia.html`
+`JavaScript/Advanced/Modules/app.js`, `math.js`, and `JavaScript/Advanced/Error-Handling/error-handling.js` are currently empty placeholders. No import/export statements or error-handling implementation currently exist, so those behaviors cannot yet be tested.
 
-- Images with song titles.
-- Audio and video players with controls.
-- YouTube video embeds using iframes.
-- Google Maps embed.
+The Fetch examples call external APIs and require an internet connection.
 
-## 2. CSS Fundamentals
+## TypeScript
 
-### Task 1 – Text Properties and Colors
-File: `CSS-Fundamentals/task-1-css-text-properties.html`
+`TypeScript/Data-Types/datatypes.ts` is the TypeScript exercise. Its JavaScript output is kept separately in `TypeScript/Data-Types/JavaScript-Output/`.
 
-Demonstrates CSS text styling and color properties, including:
+## Student Portal
 
-- Text color and background color.
-- Font family, size, weight, and style.
-- Text alignment, decoration, and transformation.
-- Letter spacing, word spacing, and text shadow.
-- Named colors, HEX, RGB, RGBA, HSL, and HSLA color formats.
+Open `Projects/Student-Portal/index.html` in a browser or serve the repository with a local development server. The portal demonstrates client-side registration, login, and navigation, with account data stored in browser local storage. Do not use a real password; this project has no server-side authentication or storage.
 
-### Task 2 – CSS Selectors
-File: `CSS-Fundamentals/task-2-css-selectors.html`
+## Running the examples
 
-Demonstrates different types of CSS selectors:
-
-- Universal, element, ID, class, and grouping selectors.
-- Descendant, child, adjacent sibling, and general sibling selectors.
-- Attribute selectors.
-- Pseudo-classes such as `:hover`, `:focus`, `:first-child`, `:last-child`, and `:nth-child()`.
-- Pseudo-elements such as `::before`, `::after`, `::first-letter`, and `::first-line`.
-
-## Concepts Practiced
-
-- HTML document structure and semantic organization.
-- Lists, tables, forms, and multimedia elements.
-- CSS selectors and selector relationships.
-- Text styling and color representation.
-- Pseudo-classes and pseudo-elements.
-- Organizing assignments into separate folders.
-
-## How to Run
-
-1. Clone or download this repository.
-2. Open the project folder in Visual Studio Code.
-3. Open the required HTML file.
-4. Right-click and select **Open with Live Server** (if the Live Server extension is installed).
-5. The page opens in your default browser.
-
-You can also open any HTML file directly in a web browser.
-
-## Current Limitations
-
-- The registration form does not have a server-side submission destination or data storage.
-- Password and confirmation fields are not compared.
-- Form validation uses built-in HTML input validation only.
-- Some images and multimedia content rely on external sources and an internet connection.
-- The HTML assignment includes legacy presentation elements such as `<center>` and `<marquee>`.
+Open the relevant HTML file directly or use a local server such as the VS Code Live Server extension. The Fetch API examples need network access. The Promise example can also be run with Node.js.
 
 ---
 
