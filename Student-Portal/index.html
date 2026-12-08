@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="#login" aria-label="Student Portal home">
+            <span class="brand-mark">SP</span>
+            <span>Student Portal</span>
+        </a>
+        <nav aria-label="Main navigation">
+            <a href="#login" data-view="login">Login</a>
+            <a href="#register" data-view="register">Register</a>
+            <a href="#home" data-view="home">Home</a>
+        </nav>
+    </header>
+
+    <main class="page-shell">
+        <section class="intro">
+            <p class="eyebrow">YOUR LEARNING SPACE</p>
+            <h1>A simple place to get started.</h1>
+            <p>Sign in or create a student account to see your portal.</p>
+        </section>
+
+        <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+        <section id="app" class="card" aria-live="polite"></section>
+
+        <p class="practice-note">
+            Practice project: account details are saved in this browser only.
+            Do not use a real password.
+        </p>
+    </main>
+
+    <footer>Student Portal <span id="current-year"></span></footer>
+    <script src="script.js"></script>
+</body>
+</html>
