@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Search, filter, sort and browse users from the DummyJSON API.">
+    <title>User Management Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <main class="page-shell">
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">JAVASCRIPT PRACTICE</p>
+                <h1>User Management Dashboard</h1>
+                <p class="page-description">Browse and manage sample user data from the DummyJSON API.</p>
+            </div>
+            <button id="refresh-button" class="button button-primary" type="button">
+                Refresh users
+            </button>
+        </header>
+
+        <p id="loading-indicator" class="notice notice-loading" role="status" aria-live="polite">
+            Loading users...
+        </p>
+        <div id="error-message" class="notice notice-error" role="alert" hidden></div>
+
+        <section class="summary-grid" aria-label="User summary">
+            <article class="summary-card">
+                <span class="summary-label">Total users</span>
+                <strong id="total-users" class="summary-value">0</strong>
+            </article>
+            <article class="summary-card">
+                <span class="summary-label">Male users</span>
+                <strong id="male-users" class="summary-value">0</strong>
+            </article>
+            <article class="summary-card">
+                <span class="summary-label">Female users</span>
+                <strong id="female-users" class="summary-value">0</strong>
+            </article>
+            <article class="summary-card">
+                <span class="summary-label">Departments</span>
+                <strong id="department-count" class="summary-value">0</strong>
+            </article>
+        </section>
+
+        <section class="dashboard-card" aria-labelledby="filters-heading">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">DIRECTORY</p>
+                    <h2 id="filters-heading">Find users</h2>
+                </div>
+                <button id="reset-button" class="button button-secondary" type="button">
+                    Reset filters
+                </button>
+            </div>
+
+            <div class="filter-grid">
+                <div class="form-field search-field">
+                    <label for="search-input">Search</label>
+                    <input
+                        id="search-input"
+                        type="search"
+                        placeholder="First name, last name, or email"
+                        autocomplete="off">
+                </div>
+
+                <div class="form-field">
+                    <label for="gender-filter">Gender</label>
+                    <select id="gender-filter">
+                        <option value="">All genders</option>
+                        <option value="female">Female</option>
+                        <option value="male">Male</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="age-filter">Age range</label>
+                    <select id="age-filter">
+                        <option value="">All ages</option>
+                        <option value="under-30">Under 30</option>
+                        <option value="30-39">30–39</option>
+                        <option value="40-plus">40+</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="department-filter">Department</label>
+                    <select id="department-filter">
+                        <option value="">All departments</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="sort-select">Sort by</label>
+                    <select id="sort-select">
+                        <option value="name-asc">Name (A–Z)</option>
+                        <option value="name-desc">Name (Z–A)</option>
+                        <option value="age-asc">Age (ascending)</option>
+                        <option value="age-desc">Age (descending)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="results-heading">
+                <p id="results-summary" class="results-summary">Showing 0 users</p>
+                <p id="page-info" class="page-info" aria-live="polite">Page 0 of 0</p>
+            </div>
+
+            <div class="table-scroll">
+                <table class="user-table">
+                    <caption class="visually-hidden">Users matching the selected filters</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">User</th>
+                            <th scope="col">Age</th>
+                            <th scope="col">Gender</th>
+                            <th scope="col">Email</th>
+                            <th scope="col">Phone</th>
+                            <th scope="col">Address</th>
+                            <th scope="col">Company / department</th>
+                            <th scope="col">Details</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users-table-body">
+                        <tr>
+                            <td class="empty-cell" colspan="8">Loading users...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <nav class="pagination" aria-label="User results pages">
+                <button id="previous-page" class="button button-secondary" type="button" disabled>
+                    Previous
+                </button>
+                <button id="next-page" class="button button-secondary" type="button" disabled>
+                    Next
+                </button>
+            </nav>
+        </section>
+
+        <footer class="page-footer">
+            User data is provided by
+            <a href="https://dummyjson.com/users" target="_blank" rel="noopener noreferrer">DummyJSON</a>.
+        </footer>
+    </main>
+
+    <dialog id="user-dialog" class="user-dialog" aria-labelledby="dialog-title">
+        <div class="dialog-heading">
+            <div>
+                <p class="eyebrow">USER PROFILE</p>
+                <h2 id="dialog-title">User details</h2>
+            </div>
+            <button id="close-dialog" class="button button-secondary" type="button">
+                Close
+            </button>
+        </div>
+        <dl id="user-details" class="details-list"></dl>
+    </dialog>
+</body>
+</html>
