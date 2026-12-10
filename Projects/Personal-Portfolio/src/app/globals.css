@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --background: #f8fafc;
+    --foreground: #172554;
+    --card: #ffffff;
+    --card-foreground: #172554;
+    --muted: #ede9fe;
+    --muted-foreground: #64748b;
+    --border: #e2e8f0;
+    --ring: rgba(99, 102, 241, 0.28);
+    --primary: #6366f1;
+    --primary-foreground: #ffffff;
+    --accent-lavender: #ede9fe;
+    --navy: #172554;
+    --slate-blue: #64748b;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  min-height: 100%;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle editorial architectural dot pattern */
+.bg-editorial-grid {
+  background-image: radial-gradient(rgba(23, 37, 84, 0.085) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+::selection {
+  background: #ede9fe;
+  color: #172554;
+}
+
+.font-heading {
+  font-family: var(--font-heading), system-ui, sans-serif;
+}
+
+.font-body {
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-mono), monospace;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
