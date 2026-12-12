@@ -43,9 +43,10 @@ HTML-Tasks/
 │       └── Promise/
 │           └── promise.js
 ├── TypeScript/
-│   └── Data-Types/
-│       ├── datatypes.ts
-│       └── JavaScript-Output/
+│   ├── Data-Types/
+│   │   └── datatypes.ts
+│   └── JavaScript-Output/
+│       └── Data-Types/
 │           └── datatypes.js
 └── Projects/
     └── Student-Portal/
@@ -74,7 +75,7 @@ The Fetch examples call external APIs and require an internet connection.
 
 ## TypeScript
 
-`TypeScript/Data-Types/datatypes.ts` is the TypeScript exercise. Its JavaScript output is kept separately in `TypeScript/Data-Types/JavaScript-Output/`.
+`TypeScript/Data-Types/datatypes.ts` is the TypeScript exercise. Its JavaScript output is kept separately in `TypeScript/JavaScript-Output/Data-Types/`.
 
 ## Student Portal
 
