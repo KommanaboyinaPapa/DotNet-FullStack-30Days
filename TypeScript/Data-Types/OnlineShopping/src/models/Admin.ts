@@ -1,7 +1,7 @@
 
-import { User } from "./User";
-import { Product } from "./Product";
-import { ProductOperations } from "../interfaces/ProductOperations";
+import { User } from "./User.js";
+import { Product } from "./Product.js";
+import { ProductOperations } from "../interfaces/ProductOperations.js";
 
 export class Admin extends User implements ProductOperations {
     private products: Product[] = [];

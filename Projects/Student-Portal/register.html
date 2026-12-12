@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal - Register</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="login.html" aria-label="Student Portal login">
+            <span class="brand-mark">SP</span>
+            <span>Student Portal</span>
+        </a>
+        <nav aria-label="Main navigation">
+            <a href="login.html">Login</a>
+            <a href="register.html" aria-current="page">Register</a>
+            <a href="home.html">Home</a>
+        </nav>
+    </header>
+
+    <main class="page-shell">
+        <section class="intro">
+            <p class="eyebrow">CREATE YOUR ACCOUNT</p>
+            <h1>Register for the Student Portal</h1>
+            <p>Account details are saved in this browser using localStorage.</p>
+        </section>
+
+        <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+        <section class="card">
+            <h2>Student registration</h2>
+            <p class="card-description">Use a test password only.</p>
+
+            <form id="register-form">
+                <div class="form-field">
+                    <label for="register-name">Name</label>
+                    <input
+                        id="register-name"
+                        name="name"
+                        type="text"
+                        maxlength="60"
+                        autocomplete="name"
+                        required>
+                </div>
+
+                <div class="form-field">
+                    <label for="register-email">Email</label>
+                    <input
+                        id="register-email"
+                        name="email"
+                        type="email"
+                        autocomplete="email"
+                        required>
+                </div>
+
+                <div class="form-field">
+                    <label for="register-password">Password</label>
+                    <input
+                        id="register-password"
+                        name="password"
+                        type="password"
+                        minlength="6"
+                        autocomplete="new-password"
+                        required>
+                </div>
+
+                <div class="form-field">
+                    <label for="confirm-password">Confirm password</label>
+                    <input
+                        id="confirm-password"
+                        name="confirmPassword"
+                        type="password"
+                        minlength="6"
+                        autocomplete="new-password"
+                        required>
+                </div>
+
+                <button class="primary-button" type="submit">Register</button>
+            </form>
+
+            <div class="form-switch">
+                <button
+                    id="clear-register"
+                    class="secondary-button"
+                    type="button">
+                    Clear form
+                </button>
+                <button
+                    class="secondary-button"
+                    type="button"
+                    onclick="StudentAuth.showInlineMessage()">
+                    Inline event demo
+                </button>
+            </div>
+
+            <p class="form-switch">
+                Already registered?
+                <a href="login.html">Go to login</a>
+            </p>
+        </section>
+    </main>
+
+    <footer>Student Portal</footer>
+    <script src="auth-storage.js" defer></script>
+    <script src="register.js" defer></script>
+</body>
+</html>

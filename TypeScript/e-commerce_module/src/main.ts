@@ -35,3 +35,9 @@ const student = new university(101);
 console.log("Subject Name:", subject.name);
 console.log("Student Roll Number:", student.rollNo);
  
+import { AuthUser } from "./models/decorator/AuthUser.js";
+
+const auth = new AuthUser("Meghana", "12345");
+
+auth.login();
+auth.logout();

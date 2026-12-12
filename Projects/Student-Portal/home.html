@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal - Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="login.html" aria-label="Student Portal login">
+            <span class="brand-mark">SP</span>
+            <span>Student Portal</span>
+        </a>
+        <nav aria-label="Main navigation">
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+            <a href="home.html" aria-current="page">Home</a>
+        </nav>
+    </header>
+
+    <main class="page-shell">
+        <section class="intro">
+            <p class="eyebrow">PROTECTED HOME</p>
+            <h1>Student dashboard</h1>
+            <p>This page is available only when sessionStorage contains a login.</p>
+        </section>
+
+        <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+        <section class="card">
+            <div class="home-heading">
+                <div>
+                    <h2 id="welcome-heading">Welcome</h2>
+                    <p>Your active student details are shown below.</p>
+                </div>
+                <button
+                    id="logout-button"
+                    class="secondary-button"
+                    type="button">
+                    Logout
+                </button>
+            </div>
+
+            <dl id="student-details" class="details-list"></dl>
+        </section>
+    </main>
+
+    <footer>Student Portal</footer>
+    <script src="auth-storage.js" defer></script>
+    <script src="home.js" defer></script>
+</body>
+</html>

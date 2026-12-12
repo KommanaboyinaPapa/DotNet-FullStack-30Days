@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="login.html" aria-label="Student Portal login">
+            <span class="brand-mark">SP</span>
+            <span>Student Portal</span>
+        </a>
+        <nav aria-label="Main navigation">
+            <a href="login.html" aria-current="page">Login</a>
+            <a href="register.html">Register</a>
+            <a href="home.html">Home</a>
+        </nav>
+    </header>
+
+    <main class="page-shell">
+        <section class="intro">
+            <p class="eyebrow">WELCOME BACK</p>
+            <h1>Login to the Student Portal</h1>
+            <p>A successful login saves the active student in sessionStorage.</p>
+        </section>
+
+        <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+        <section class="card">
+            <h2>Student login</h2>
+            <p class="card-description">Use the account created on the register page.</p>
+
+            <form id="login-form">
+                <div class="form-field">
+                    <label for="login-email">Email</label>
+                    <input
+                        id="login-email"
+                        name="email"
+                        type="email"
+                        autocomplete="email"
+                        required>
+                </div>
+
+                <div class="form-field">
+                    <label for="login-password">Password</label>
+                    <input
+                        id="login-password"
+                        name="password"
+                        type="password"
+                        minlength="6"
+                        autocomplete="current-password"
+                        required>
+                </div>
+
+                <button class="primary-button" type="submit">Login</button>
+            </form>
+
+            <p class="form-switch">
+                New here?
+                <a href="register.html">Create an account</a>
+            </p>
+        </section>
+    </main>
+
+    <footer>Student Portal</footer>
+    <script src="auth-storage.js" defer></script>
+    <script src="login.js" defer></script>
+</body>
+</html>

@@ -1,9 +1,9 @@
-import { Admin } from "./models/Admin";
-import { Customer } from "./models/Customer";
-import { Order } from "./models/Order";
-import { Product } from "./models/Product";
-import { Storage } from "./generics/Storage";
-import { ShoppingUtils } from "./utils/ShoppingUtils";
+import { Admin } from "./models/Admin.js";
+import { Customer } from "./models/Customer.js";
+import { Order } from "./models/Order.js";
+import { Product } from "./models/Product.js";
+import { Storage } from "./generics/Storage.js";
+import { ShoppingUtils } from "./utils/ShoppingUtils.js";
 
 const admin = new Admin(1, "Avery Admin", "avery@example.com");
 const customer = new Customer(2, "Casey Customer", "casey@example.com");
