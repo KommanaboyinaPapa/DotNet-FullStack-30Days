@@ -26,11 +26,11 @@ const order = new Order({
 
 order.displayOrder();
 
-import { Subject, university } from "./models/decorator/Students.js";
+import { Subject, college } from "./models/decorator/Students.js";
 
 const subject = new Subject("TypeScript");
 
-const student = new university(101);
+const student = new college(101);
 
 console.log("Subject Name:", subject.name);
 console.log("Student Roll Number:", student.rollNo);
