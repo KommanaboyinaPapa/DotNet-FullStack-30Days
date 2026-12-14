@@ -41,3 +41,7 @@ const auth = new AuthUser("Meghana", "12345");
 
 auth.login();
 auth.logout();
+import { AdminDashboard, UserDashboard } from "./models/decorator/RoleBaseAccess.js";
+
+new AdminDashboard().display();
+new UserDashboard().display();    

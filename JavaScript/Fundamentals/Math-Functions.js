@@ -1,0 +1,15 @@
+console.log(Math.floor(12.2));
+console.log(Math.floor(12.8));
+console.log(Math.ceil(12.2));
+console.log(Math.ceil(12.8));
+console.log(Math.round(12.2));
+console.log(Math.round(12.8));
+console.log(Math.max(12, 5, 8, 20, 1));
+console.log(Math.min(12, 5, 8, 20, 1));
+console.log(Math.random());
+console.log(Math.random() * 100);
+console.log(Math.random() * 1000);
+console.log(Math.sqrt(81));
+console.log(Math.pow(2, 3));
+console.log(Math.abs(-10));
+console.log(Math.cbrt(27));
