@@ -1,0 +1,37 @@
+<h2>Our Students</h2>
+
+<div class="filter-buttons">
+
+  <a routerLink="/students">All Students</a>
+
+  <a routerLink="/students"
+     [queryParams]="{ department: 'CSE' }">
+    CSE
+  </a>
+
+  <a routerLink="/students"
+     [queryParams]="{ department: 'ECE' }">
+    ECE
+  </a>
+
+  <a routerLink="/students"
+     [queryParams]="{ department: 'IT' }">
+    IT
+  </a>
+
+</div>
+
+<div class="students-container">
+
+  @for (student of studentList(); track student.id) {
+
+    <app-students-card
+      [student]="student"
+      (viewDetails)="onViewDetails($event)">
+    </app-students-card>
+
+  } @empty {
+    <p>No students found.</p>
+  }
+
+</div>

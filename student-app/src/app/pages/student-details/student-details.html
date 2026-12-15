@@ -1,0 +1,23 @@
+@if (student(); as selectedStudent) {
+
+  <div class="details-card">
+
+    <img
+      [src]="selectedStudent.image"
+      [alt]="selectedStudent.name">
+
+    <h2>{{ selectedStudent.name }}</h2>
+
+    <p>Student ID: {{ selectedStudent.id }}</p>
+
+    <p>Roll Number: {{ selectedStudent.rollNumber }}</p>
+
+    <p>Department: {{ selectedStudent.department }}</p>
+
+  </div>
+
+} @else {
+
+  <h2>Student Not Found!</h2>
+
+}

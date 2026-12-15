@@ -1,0 +1,27 @@
+.details-card {
+  max-width: 400px;
+  margin: 50px auto;
+  padding: 30px;
+  text-align: center;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px #ddd;
+  background: white;
+}
+
+.details-card img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.details-card h2 {
+  color: #243b53;
+  margin: 20px 0;
+}
+
+.details-card p {
+  font-size: 17px;
+  margin: 12px 0;
+}
