@@ -1,0 +1,50 @@
+<div class="products-container">
+
+  <h2>Product Details</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Brand</th>
+        <th>Price</th>
+        <th>Ratings</th>
+        <th>Description</th>
+        <th>Image</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let product of products">
+
+        <td>{{ product.name }}</td>
+
+        <td>{{ product.brand }}</td>
+
+        <td>₹{{ product.price }}</td>
+
+        <td>{{ product.ratings }}</td>
+
+        <td>{{ product.description }}</td>
+
+        <td>
+          <img
+            [src]="product.imageSrc"
+            [alt]="product.name"
+            width="80"
+            height="60"
+          >
+        </td>
+
+        <td>
+          <button (click)="addToCart(product)">
+            Add to Cart
+          </button>
+        </td>
+
+      </tr>
+    </tbody>
+  </table>
+
+</div>
