@@ -1,0 +1,32 @@
+.student-card {
+  border: 1px solid #ddd;
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 10px;
+  background: #f9f9f9;
+}
+
+.student-card img {
+  border-radius: 50%;
+}
+
+.pass {
+  color: green;
+  font-weight: bold;
+}
+
+.fail {
+  color: red;
+  font-weight: bold;
+}
+.pass {
+  color: green;
+  background-color: lightgreen;
+  padding: 5px;
+}
+
+.fail {
+  color: red;
+  background-color: pink;
+  padding: 5px;
+}

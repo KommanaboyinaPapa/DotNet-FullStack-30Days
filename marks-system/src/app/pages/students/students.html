@@ -1,0 +1,55 @@
+<h2>Student Management System</h2>
+
+<button (click)="toggleStudents()">
+  Show / Hide Students
+</button>
+
+@if (showStudents) {
+
+  @for (student of allStudent; track student.id) {
+
+    <div class="student-card">
+
+      <img [src]="student.profilePic" width="80">
+
+      <h3>{{ student.name }}</h3>
+
+      <p>ID: {{ student.id }}</p>
+      <p>Email: {{ student.email }}</p>
+      <p>Phone: {{ student.phoneNo }}</p>
+      <p>Address: {{ student.address }}</p>
+      <p>College: {{ student.college }}</p>
+      <p>Roll No: {{ student.roleNo }}</p>
+      <p>Marks: {{ student.marks }}</p>
+
+      <h4>Skills</h4>
+
+      @for (skill of student.skills; track skill) {
+        <span>{{ skill }} </span>
+      }
+
+      @switch (student.result) {
+
+        @case ('Pass') {
+          <p class="pass">Pass</p>
+        }
+
+        @case ('Fail') {
+          <p class="fail">Fail</p>
+        }
+
+        @default {
+          <p>Result Not Available</p>
+        }
+
+      }
+
+    </div>
+
+  } @empty {
+    <h3>No Students Found!</h3>
+  }
+
+} @else {
+  <h3>Students List Hidden</h3>
+}
