@@ -1,0 +1,45 @@
+<section class="container-fluid py-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+    <div><h1 class="h3 mb-1">Admin Dashboard</h1><p class="text-secondary mb-0">Welcome, {{ auth.getUser()?.email }}</p></div>
+    <button class="btn btn-primary" type="button" (click)="openAdd()">+ Add Employee</button>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-4"><div class="card shadow-sm border-0 h-100"><div class="card-body"><div class="text-secondary">Total Employees</div><div class="fs-2 fw-bold">{{ employees.length }}</div></div></div></div>
+    <div class="col-md-4"><div class="card shadow-sm border-0 h-100"><div class="card-body"><div class="text-secondary">Active Employees</div><div class="fs-2 fw-bold text-success">{{ activeCount() }}</div></div></div></div>
+    <div class="col-md-4"><div class="card shadow-sm border-0 h-100"><div class="card-body"><div class="text-secondary">Departments</div><div class="fs-2 fw-bold">{{ departments() }}</div></div></div></div>
+  </div>
+
+  <div *ngIf="showForm" class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+      <h2 class="h5">{{ editingId === null ? 'Add Employee' : 'Edit Employee' }}</h2>
+      <div class="row g-3">
+        <div class="col-md-4"><input class="form-control" placeholder="Employee name" [(ngModel)]="formEmployee.name"></div>
+        <div class="col-md-4"><input class="form-control" type="email" placeholder="Email" [(ngModel)]="formEmployee.email"></div>
+        <div class="col-md-4"><input class="form-control" placeholder="Department" [(ngModel)]="formEmployee.department"></div>
+        <div class="col-md-4"><input class="form-control" placeholder="Designation" [(ngModel)]="formEmployee.designation"></div>
+        <div class="col-md-4"><select class="form-select" [(ngModel)]="formEmployee.status"><option>Active</option><option>Inactive</option></select></div>
+        <div class="col-md-4 d-flex gap-2"><button class="btn btn-success" type="button" (click)="save()">Save</button><button class="btn btn-secondary" type="button" (click)="showForm = false">Cancel</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card border-0 shadow-sm">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center"><h2 class="h5 mb-0">Employee Management</h2><a routerLink="/admin/employees" class="btn btn-sm btn-outline-primary">Open Employee List</a></div>
+    <div class="card-body">
+      <div *ngIf="employees.length === 0" class="alert alert-info">No employees found.</div>
+      <div *ngIf="employees.length > 0" class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead class="table-light"><tr><th>ID</th><th>Name</th><th>Email</th><th>Department</th><th>Designation</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr *ngFor="let employee of employees">
+              <td>{{ employee.id }}</td><td>{{ employee.name }}</td><td>{{ employee.email }}</td><td>{{ employee.department }}</td><td>{{ employee.designation }}</td>
+              <td><span class="badge" [ngClass]="employee.status === 'Active' ? 'text-bg-success' : 'text-bg-secondary'">{{ employee.status }}</span></td>
+              <td class="text-nowrap"><button class="btn btn-sm btn-outline-primary me-2" type="button" (click)="edit(employee)">Edit</button><button class="btn btn-sm btn-outline-danger" type="button" (click)="delete(employee)">Delete</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>

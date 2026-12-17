@@ -1,0 +1,35 @@
+<section class="container py-4">
+  <div class="mb-4"><h1 class="h3">Employee Dashboard</h1><p class="text-secondary">Welcome, {{ profile.name }}</p></div>
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <div class="card border-0 shadow-sm h-100"><div class="card-header bg-primary text-white"><h2 class="h5 mb-0">Employee Profile</h2></div>
+        <div class="card-body">
+          <dl class="mb-0"><dt>Employee ID</dt><dd>{{ profile.id }}</dd><dt>Name</dt><dd>{{ profile.name }}</dd><dt>Email</dt><dd>{{ profile.email }}</dd><dt>Department</dt><dd>{{ profile.department }}</dd><dt>Designation</dt><dd>{{ profile.designation }}</dd></dl>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-8">
+      <div class="card border-0 shadow-sm"><div class="card-header bg-white"><h2 class="h5 mb-0">Assigned Tasks</h2></div>
+        <div class="card-body">
+          <div *ngIf="tasks.length === 0" class="alert alert-info">No assigned tasks found.</div>
+          <div class="table-responsive" *ngIf="tasks.length > 0">
+            <table class="table table-hover align-middle">
+              <thead class="table-light"><tr><th>ID</th><th>Task</th><th>Description</th><th>Assigned</th><th>Due</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr *ngFor="let task of tasks">
+                  <td>{{ task.id }}</td><td>{{ task.title }}</td><td>{{ task.description }}</td><td>{{ task.assignedDate }}</td><td>{{ task.dueDate }}</td>
+                  <td [ngSwitch]="task.status">
+                    <span *ngSwitchCase="'Pending'" class="badge text-bg-warning">Pending</span>
+                    <span *ngSwitchCase="'In Progress'" class="badge text-bg-primary">In Progress</span>
+                    <span *ngSwitchCase="'Completed'" class="badge text-bg-success">Completed</span>
+                    <span *ngSwitchDefault class="badge text-bg-secondary">{{ task.status }}</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

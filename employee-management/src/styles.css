@@ -1,0 +1,5 @@
+html, body { min-height: 100%; }
+body { margin: 0; background: #f5f7fb; color: #24324a; }
+app-root { min-height: 100vh; display: flex; flex-direction: column; }
+.app-content { flex: 1 0 auto; }
+.min-vh-75 { min-height: 75vh; }
