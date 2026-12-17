@@ -1,0 +1,33 @@
+.movie-poster {
+  height: 280px;
+  object-fit: cover;
+}
+
+.card {
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+.movie-card {
+  background: #151923;
+  color: #f8f9fa;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0,0,0,.25);
+  transition: transform .2s ease;
+}
+
+.movie-card:hover { transform: translateY(-4px); }
+.movie-poster { height: 280px; object-fit: cover; background: #222; }
+.description { color: #ced4da; min-height: 72px; }
+dl div { display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.07); }
+dt { color: #adb5bd; }
+dd { margin: 0; }
+.price-row { display: flex; justify-content: space-between; align-items: center; }
+.discount { color: #ffc107; font-size: .85rem; }
+.final-price { font-weight: 700; color: #ffc107; }
+.timings { display: flex; flex-wrap: wrap; gap: 5px; }
+.status-message { color: #ffc107; font-size: .85rem; font-weight: 700; }

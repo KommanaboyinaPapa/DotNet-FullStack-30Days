@@ -1,0 +1,27 @@
+.movies-page {
+  background:
+    radial-gradient(circle at 20% 10%, rgba(255,193,7,.08), transparent 30rem),
+    #090b10;
+  min-height: 80vh;
+}
+
+.eyebrow {
+  color: #ffc107;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .18rem;
+  text-transform: uppercase;
+}
+
+.filters, .debug-section {
+  background: #151923;
+  border: 1px solid rgba(255,255,255,.09);
+  color: #f8f9fa;
+}
+
+.debug-section pre {
+  max-height: 280px;
+  overflow: auto;
+  color: #e9ecef;
+  background: #0d0f14;
+}

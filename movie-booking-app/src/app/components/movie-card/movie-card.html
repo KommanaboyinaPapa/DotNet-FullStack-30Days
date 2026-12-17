@@ -1,0 +1,72 @@
+<article
+  appMovieHighlight
+  [appTrendingMovie]="movie.rating"
+  class="movie-card card h-100"
+  (click)="select()">
+  <img [src]="movie.poster" [alt]="movie.name + ' poster'" class="card-img-top movie-poster" (error)="onPosterError($event)">
+
+  <div class="card-body d-flex flex-column">
+    <div class="d-flex justify-content-between align-items-start gap-2">
+      <h3 class="h5 mb-2">{{ movie.name | uppercase }}</h3>
+      <span
+        class="badge"
+        [ngClass]="{
+          'bg-success': movie.status === 'Now Showing',
+          'bg-warning text-dark': movie.status === 'Coming Soon',
+          'bg-danger': movie.status === 'Housefull'
+        }">{{ movie.status }}</span>
+    </div>
+
+    <p class="small text-muted mb-1">{{ movie.language | lowercase }} · {{ movie.genre | titlecase }}</p>
+    <p class="description">{{ movie.description | slice:0:100 }}</p>
+
+    <dl class="small mb-3">
+      <div><dt>Release</dt><dd>{{ movie.releaseDate | date:'dd-MM-yyyy' }}</dd></div>
+      <div><dt>Duration</dt><dd>{{ movie.duration | movieDuration }}</dd></div>
+      <div><dt>Rating</dt><dd [ngStyle]="ratingStyle">{{ movie.rating | number:'1.1-1' }}</dd></div>
+    </dl>
+
+    <div class="price-row mb-2">
+      <span [ngStyle]="priceStyle">{{ movie.ticketPrice | currency:'INR':'symbol':'1.0-0' }}</span>
+      <span class="discount">Save {{ movie.discount | percent:'1.0-0' }}</span>
+    </div>
+    <p class="final-price mb-2">
+      Final: {{ movie.ticketPrice | discount:movie.discount | currency:'INR':'symbol':'1.0-0' }}
+    </p>
+
+    <div class="mb-2">
+      <div class="d-flex justify-content-between small mb-1">
+        <span>Seats: {{ movie.availableSeats }}/{{ movie.totalSeats }}</span>
+        <span>{{ seatAvailability | number:'1.0-0' }}%</span>
+      </div>
+      <div class="progress" role="progressbar" aria-label="Seat availability">
+        <div class="progress-bar bg-success" [style.width.%]="seatAvailability"></div>
+      </div>
+    </div>
+
+    <p class="small fw-semibold mt-2 mb-1">Show timings</p>
+    <div class="timings mb-3">
+      <span class="badge text-bg-dark" *ngFor="let timing of timings">{{ timing }}</span>
+    </div>
+
+    <div [ngSwitch]="movie.status" class="mt-auto">
+      <p *ngSwitchCase="'Now Showing'" class="status-message">Book Your Tickets</p>
+      <p *ngSwitchCase="'Coming Soon'" class="status-message">Releasing Soon</p>
+      <p *ngSwitchCase="'Housefull'" class="status-message">Tickets Unavailable</p>
+      <p *ngSwitchDefault class="status-message">Status unavailable</p>
+    </div>
+
+    <button
+      *ngIf="movie.status === 'Now Showing' && movie.availableSeats > 0"
+      type="button"
+      class="btn btn-success w-100"
+      (click)="book(); $event.stopPropagation()">
+      Book Now
+    </button>
+    <div *ngIf="movie.availableSeats === 0" class="alert alert-danger text-center py-2 mb-2">Sold Out</div>
+    <div *ngIf="movie.status === 'Coming Soon'" class="alert alert-warning text-center py-2 mb-2">
+      Advance Booking Not Started
+    </div>
+    <div *ngIf="bookingMessage" class="alert alert-success text-center py-2 mb-0 mt-2">{{ bookingMessage }}</div>
+  </div>
+</article>

@@ -1,0 +1,6 @@
+.cinema-nav {
+  background: rgba(9, 11, 16, .96);
+  border-bottom: 1px solid rgba(255, 193, 7, .25);
+}
+
+.navbar-brand { color: #ffc107 !important; letter-spacing: 1px; }
