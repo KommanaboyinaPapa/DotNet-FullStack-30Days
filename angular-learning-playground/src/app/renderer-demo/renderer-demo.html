@@ -1,0 +1,20 @@
+<section class="topic-card">
+  <h2>8. Renderer2</h2>
+  <p>Use Renderer2 for DOM operations instead of changing the DOM directly.</p>
+  <div class="buttons">
+    <button (click)="createElement()">createElement</button>
+    <button (click)="createText()">createText</button>
+    <button (click)="appendChild()">appendChild</button>
+    <button (click)="removeChild()">removeChild</button>
+    <button (click)="addClass()">addClass</button>
+    <button (click)="removeClass()">removeClass</button>
+    <button (click)="setStyle()">setStyle</button>
+    <button (click)="removeStyle()">removeStyle</button>
+    <button (click)="setAttribute()">setAttribute</button>
+    <button (click)="removeAttribute()">removeAttribute</button>
+    <button (click)="setProperty()">setProperty</button>
+    <button (click)="listen()">listen</button>
+  </div>
+  <div #rendererHost class="renderer-host"></div>
+  <p>{{ message }}</p>
+</section>

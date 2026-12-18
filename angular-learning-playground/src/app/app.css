@@ -1,0 +1,5 @@
+:host { display: block; min-height: 100vh; }
+header { background: #2c3e50; color: white; padding: 1.5rem; text-align: center; }
+header h1 { margin: 0 0 0.35rem; }
+header p { margin: 0; opacity: 0.85; }
+main { max-width: 980px; margin: 0 auto; padding: 1.5rem; display: grid; gap: 1.25rem; }
