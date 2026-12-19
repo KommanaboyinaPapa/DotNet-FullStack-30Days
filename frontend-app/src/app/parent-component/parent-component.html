@@ -1,0 +1,12 @@
+<h1>Parent Component</h1>
+
+<h3>Sending Data to Child</h3>
+
+<app-child-component
+  [student]="student"
+  (booking)="receiveData($event)">
+</app-child-component>
+
+<h2>Message Received from Child:</h2>
+
+<p>{{Message}}</p>

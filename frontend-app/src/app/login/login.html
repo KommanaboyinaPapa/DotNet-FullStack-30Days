@@ -1,0 +1,12 @@
+<h1>Login Component</h1>
+
+<app-form (userData)="receiveData($event)"></app-form>
+
+<hr>
+
+<h2>Parent Component - User Details</h2>
+
+<div *ngIf="receivedUser">
+  <p>First Name: {{ receivedUser.firstName }}</p>
+  <p>Email: {{ receivedUser.email }}</p>
+</div>
