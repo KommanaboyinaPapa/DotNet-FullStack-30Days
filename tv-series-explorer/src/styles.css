@@ -1,0 +1,11 @@
+html, body { min-height: 100%; }
+body { margin: 0; background: #f5f7fb; color: #212529; }
+app-root { min-height: 100vh; display: flex; flex-direction: column; }
+.app-main { flex: 1; }
+.hero-section {
+  background: linear-gradient(120deg, rgba(12, 18, 35, .92), rgba(35, 48, 85, .78)),
+    url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1600&q=80') center/cover;
+  min-height: 520px;
+}
+.show-card { transition: transform .2s ease, box-shadow .2s ease; }
+.show-card:hover { transform: translateY(-4px); box-shadow: 0 1rem 2rem rgba(0,0,0,.15)!important; }
