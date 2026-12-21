@@ -1,0 +1,32 @@
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6">
+        <span class="badge text-bg-primary mb-3">Trusted healthcare</span>
+        <h1 class="display-5 fw-bold">{{ hospitalName }}</h1>
+        <p class="lead">Welcome to compassionate, reliable healthcare for you and your family.</p>
+        <p>Our experienced clinicians provide preventive care and specialist treatment with modern facilities and a patient-first approach.</p>
+        <button class="btn btn-primary btn-lg" type="button" (click)="bookAppointment()">Book Appointment</button>
+      </div>
+      <div class="col-lg-6">
+        <img [src]="hospitalImage" class="img-fluid rounded-4 shadow" alt="Modern hospital facility">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container py-5">
+  <h2 class="text-center mb-4">Available Departments</h2>
+  <div class="row g-3">
+    @for (department of departments; track department) {
+      <div class="col-sm-6 col-lg-4">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title text-primary">{{ department }}</h5>
+            <p class="card-text text-secondary">Expert consultation and coordinated care.</p>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>

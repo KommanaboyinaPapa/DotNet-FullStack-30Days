@@ -1,0 +1,24 @@
+<article class="card h-100 shadow-sm">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <strong>Appointment #{{ appointment.id }}</strong>
+    <span class="badge" [ngClass]="appointment.status === 'Confirmed' ? 'text-bg-success' : 'text-bg-danger'">
+      {{ appointment.status }}
+    </span>
+  </div>
+  <div class="card-body">
+    <h5 class="card-title">{{ appointment.patientName }}</h5>
+    <dl class="row small mb-3">
+      <dt class="col-5">Age / Gender</dt><dd class="col-7">{{ appointment.age }} / {{ appointment.gender }}</dd>
+      <dt class="col-5">Email</dt><dd class="col-7 text-break">{{ appointment.email }}</dd>
+      <dt class="col-5">Phone</dt><dd class="col-7">{{ appointment.phone }}</dd>
+      <dt class="col-5">Department</dt><dd class="col-7">{{ appointment.department }}</dd>
+      <dt class="col-5">Doctor</dt><dd class="col-7">{{ appointment.doctorName }}</dd>
+      <dt class="col-5">Date</dt><dd class="col-7">{{ appointment.appointmentDate }}</dd>
+      <dt class="col-5">Time</dt><dd class="col-7">{{ appointment.appointmentTime }}</dd>
+      <dt class="col-5">Reason</dt><dd class="col-7">{{ appointment.reason }}</dd>
+    </dl>
+    <button class="btn btn-outline-danger btn-sm" type="button" [disabled]="appointment.status === 'Cancelled'" (click)="cancel()">
+      {{ appointment.status === 'Cancelled' ? 'Cancelled' : 'Cancel Appointment' }}
+    </button>
+  </div>
+</article>
