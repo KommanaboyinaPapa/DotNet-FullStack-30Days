@@ -1,0 +1,33 @@
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h2">Applications</h1>
+    <a routerLink="/apply" class="btn btn-primary">New Application</a>
+  </div>
+  <div class="row g-3 mb-4">
+    <div class="col-md-6"><input class="form-control" [formControl]="searchControl" placeholder="Search by applicant name"></div>
+    <div class="col-md-6"><select class="form-select" [formControl]="roleControl"><option value="">All job roles</option>@for (role of roles; track role) { <option [value]="role">{{ role }}</option> }</select></div>
+  </div>
+  @if (filteredApplications.length === 0) {
+    <div class="alert alert-info">No Applications Found.</div>
+  } @else {
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead><tr><th>Applicant</th><th>Email</th><th>Qualification</th><th>Job Role</th><th>Experience</th><th>Skills</th><th>Expected Salary</th><th></th></tr></thead>
+        <tbody>
+          @for (application of filteredApplications; track application.id) {
+            <tr>
+              <td>{{ application.personalInformation.fullName }}</td>
+              <td>{{ application.personalInformation.email }}</td>
+              <td>{{ application.educationalInformation.qualification }}</td>
+              <td>{{ application.professionalInformation.jobRole }}</td>
+              <td>{{ application.professionalInformation.experienceType }}@if (application.professionalInformation.experienceType === 'Experienced') { ({{ application.professionalInformation.yearsOfExperience }} yrs) }</td>
+              <td>@for (skill of application.skills; track skill.skillName) { <span class="badge text-bg-secondary me-1">{{ skill.skillName }}</span> }</td>
+              <td>{{ application.professionalInformation.expectedSalary | currency:'INR':'symbol':'1.0-0' }}</td>
+              <td class="text-nowrap"><a class="btn btn-sm btn-outline-primary me-1" [routerLink]="['/applications', application.id]">View Details</a><button class="btn btn-sm btn-outline-danger" (click)="deleteApplication(application.id)">Delete</button></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

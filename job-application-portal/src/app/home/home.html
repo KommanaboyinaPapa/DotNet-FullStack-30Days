@@ -1,0 +1,23 @@
+<section class="bg-light py-5">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7">
+        <h1 class="display-5 fw-bold">Welcome to the Job Application Portal</h1>
+        <p class="lead">Discover opportunities and submit a complete professional profile for your next career move.</p>
+        <a routerLink="/apply" class="btn btn-primary btn-lg">Apply Now</a>
+      </div>
+      <div class="col-lg-5">
+        <div class="card border-0 shadow">
+          <div class="card-body">
+            <h2 class="h4">Available Job Roles</h2>
+            <div class="d-flex flex-wrap gap-2">
+              @for (role of roles; track role) {
+                <span class="badge text-bg-secondary">{{ role }}</span>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

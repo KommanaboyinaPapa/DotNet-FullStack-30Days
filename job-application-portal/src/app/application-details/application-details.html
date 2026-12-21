@@ -1,0 +1,26 @@
+<div class="container py-4">
+  <a routerLink="/applications" class="btn btn-outline-secondary mb-3">Back to Applications</a>
+  @if (invalidId) {
+    <div class="alert alert-warning">Application not found or the ID is invalid.</div>
+  } @else if (application) {
+    <h1 class="h2 mb-4">{{ application.personalInformation.fullName }} <span class="badge text-bg-primary fs-6">{{ application.id }}</span></h1>
+    <div class="row g-3">
+      <div class="col-lg-6"><div class="card h-100"><div class="card-header fw-bold">Personal Information</div><div class="card-body">
+        <p><strong>Email:</strong> {{ application.personalInformation.email }}</p><p><strong>Phone:</strong> {{ application.personalInformation.phone }}</p><p><strong>Date of Birth:</strong> {{ application.personalInformation.dateOfBirth | date:'mediumDate' }}</p><p><strong>Gender:</strong> {{ application.personalInformation.gender }}</p><p><strong>Address:</strong> {{ application.personalInformation.address }}, {{ application.personalInformation.city }} - {{ application.personalInformation.pinCode }}</p>
+      </div></div></div>
+      <div class="col-lg-6"><div class="card h-100"><div class="card-header fw-bold">Educational Information</div><div class="card-body">
+        <p><strong>Qualification:</strong> {{ application.educationalInformation.qualification }}</p><p><strong>Specialization:</strong> {{ application.educationalInformation.specialization }}</p><p><strong>College:</strong> {{ application.educationalInformation.collegeName }}</p><p><strong>Graduation Year:</strong> {{ application.educationalInformation.graduationYear }}</p><p><strong>Percentage:</strong> {{ application.educationalInformation.percentage }}%</p>
+      </div></div></div>
+      <div class="col-12"><div class="card"><div class="card-header fw-bold">Professional Information</div><div class="card-body">
+        <p><strong>Job Role:</strong> {{ application.professionalInformation.jobRole }}</p><p><strong>Experience:</strong> {{ application.professionalInformation.experienceType }} @if (application.professionalInformation.yearsOfExperience) { ({{ application.professionalInformation.yearsOfExperience }} years) }</p>
+        @if (application.professionalInformation.previousCompany) { <p><strong>Previous Company:</strong> {{ application.professionalInformation.previousCompany }}</p> }
+        <p><strong>Expected Salary:</strong> {{ application.professionalInformation.expectedSalary | currency:'INR':'symbol':'1.0-0' }}</p><p><strong>Preferred Location:</strong> {{ application.professionalInformation.preferredLocation }}</p>
+        @if (application.professionalInformation.noticePeriod) { <p><strong>Notice Period:</strong> {{ application.professionalInformation.noticePeriod }}</p> }
+      </div></div></div>
+      <div class="col-lg-6"><div class="card h-100"><div class="card-header fw-bold">Technical Skills</div><div class="card-body"><div class="d-flex flex-wrap gap-2">@for (skill of application.skills; track skill.skillName) { <span class="badge text-bg-info">{{ skill.skillName }} — {{ skill.proficiencyLevel }}</span> }</div></div></div></div>
+      <div class="col-lg-6"><div class="card h-100"><div class="card-header fw-bold">Projects</div><div class="card-body">
+        @for (project of application.projects; track project.projectTitle) { <div class="border-bottom mb-2 pb-2"><h2 class="h6">{{ project.projectTitle }}</h2><p class="mb-1"><strong>Technologies:</strong> {{ project.technologiesUsed }}</p><p class="mb-1">{{ project.projectDescription }}</p>@if (project.githubUrl) { <a [href]="project.githubUrl" target="_blank" rel="noopener">GitHub Repository</a> }</div> } @empty { <p class="text-muted mb-0">No projects submitted.</p> }
+      </div></div></div>
+    </div>
+  }
+</div>
