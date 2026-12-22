@@ -1,0 +1,74 @@
+/* Page Heading */
+h1 {
+  text-align: center;
+  color: #212529;
+  font-size: 32px;
+  margin: 25px 0;
+}
+
+/* Table Container */
+.container {
+  width: 95%;
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+  overflow-x: auto;
+}
+
+/* Student Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Table Header */
+thead th {
+  background-color: #0d6efd !important;
+  color: white !important;
+  padding: 15px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Table Data */
+tbody td {
+  padding: 12px;
+  font-size: 15px;
+  vertical-align: middle;
+}
+
+/* Pass Students */
+.bg-success-subtle {
+  background-color: #d1e7dd !important;
+}
+
+/* Fail Students */
+.bg-danger-subtle {
+  background-color: #f8d7da !important;
+}
+
+/* Unknown Result */
+.bg-warning-subtle {
+  background-color: #fff3cd !important;
+}
+
+/* Hover Effect */
+tbody tr:hover td {
+  filter: brightness(0.96);
+  transition: 0.2s ease;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .container {
+    width: 100%;
+    padding: 10px;
+  }
+
+  table {
+    min-width: 750px;
+  }
+}

@@ -1,0 +1,96 @@
+
+<h1 class="text-center fw-bold fst-italic my-4">
+  Employee Details
+</h1>
+
+<div class="container p-4">
+
+  @if (selectedEmployee) {
+    <div class="edit-form">
+      <h2>Edit Employee</h2>
+
+      <label>Name</label>
+      <input type="text" [(ngModel)]="selectedEmployee.name">
+
+      <label>Email</label>
+      <input type="email" [(ngModel)]="selectedEmployee.email">
+
+      <label>Phone Number</label>
+      <input type="number" [(ngModel)]="selectedEmployee.phoneNo">
+
+      <label>Designation</label>
+      <input type="text" [(ngModel)]="selectedEmployee.designation">
+
+      <label>Department</label>
+      <input type="text" [(ngModel)]="selectedEmployee.department">
+
+      <label>Salary</label>
+      <input type="number" [(ngModel)]="selectedEmployee.salary">
+
+      <label>Joining Date</label>
+      <input type="date" [(ngModel)]="selectedEmployee.joiningDate">
+
+      <label>Status</label>
+      <select [(ngModel)]="selectedEmployee.status">
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+
+      <button class="btn-save" (click)="saveEmployee()">Save</button>
+      <button class="btn-cancel" (click)="cancelEdit()">Cancel</button>
+    </div>
+  }
+
+  <table class="table table-bordered table-striped">
+
+    <thead>
+      <tr>
+        <th class="bg-primary text-light text-center">ID</th>
+        <th class="bg-primary text-light">Name</th>
+        <th class="bg-primary text-light">Email</th>
+        <th class="bg-primary text-light">Phone No</th>
+        <th class="bg-primary text-light">Designation</th>
+        <th class="bg-primary text-light">Department</th>
+        <th class="bg-primary text-light">Salary</th>
+        <th class="bg-primary text-light">Joining Date</th>
+        <th class="bg-primary text-light">Status</th>
+        <th class="bg-primary text-light text-center">Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (employee of allEmployees; track employee.id) {
+        <tr>
+          <td class="bg-success-subtle">{{employee.id}}</td>
+          <td class="bg-success-subtle">{{employee.name}}</td>
+          <td class="bg-success-subtle">{{employee.email}}</td>
+          <td class="bg-success-subtle">{{employee.phoneNo}}</td>
+          <td class="bg-success-subtle">{{employee.designation}}</td>
+          <td class="bg-success-subtle">{{employee.department}}</td>
+          <td class="bg-success-subtle">₹{{employee.salary}}</td>
+          <td class="bg-success-subtle">{{employee.joiningDate}}</td>
+          <td class="bg-success-subtle">{{employee.status}}</td>
+
+          <td class="bg-success-subtle text-center">
+            <button class="btn-edit"
+                    (click)="editEmployee(employee)">
+              Edit
+            </button>
+
+            <button class="btn-delete"
+                    (click)="deleteEmployee(employee.id)">
+              Delete
+            </button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="10" class="text-center">
+            No Employees Found
+          </td>
+        </tr>
+      }
+    </tbody>
+
+  </table>
+</div>

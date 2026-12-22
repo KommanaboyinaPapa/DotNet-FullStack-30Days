@@ -1,3 +1,4 @@
+
 <h2>Student Management System</h2>
 
 <button (click)="toggleStudents()">
@@ -6,49 +7,57 @@
 
 @if (showStudents) {
 
-  @for (student of allStudent; track student.id) {
+  <div class="student-grid">
 
-    <div class="student-card">
+    @for (student of allStudent; track student.id) {
 
-      <img [src]="student.profilePic" width="80">
+      <div class="student-card">
 
-      <h3>{{ student.name }}</h3>
+        <img [src]="student.profilePic" width="80">
 
-      <p>ID: {{ student.id }}</p>
-      <p>Email: {{ student.email }}</p>
-      <p>Phone: {{ student.phoneNo }}</p>
-      <p>Address: {{ student.address }}</p>
-      <p>College: {{ student.college }}</p>
-      <p>Roll No: {{ student.roleNo }}</p>
-      <p>Marks: {{ student.marks }}</p>
+        <h3>{{ student.name }}</h3>
 
-      <h4>Skills</h4>
+        <p [ngClass]="student.result === 'Pass' ? 'pass' : 'fail'">
+          {{ student.result }}
+        </p>
 
-      @for (skill of student.skills; track skill) {
-        <span>{{ skill }} </span>
-      }
+        <p>ID: {{ student.id }}</p>
+        <p>Email: {{ student.email }}</p>
+        <p>Phone: {{ student.phoneNo }}</p>
+        <p>Address: {{ student.address }}</p>
+        <p>College: {{ student.college }}</p>
+        <p>Roll No: {{ student.roleNo }}</p>
+        <p>Marks: {{ student.marks }}</p>
 
-      @switch (student.result) {
+        <h4>Skills</h4>
 
-        @case ('Pass') {
-          <p class="pass">Pass</p>
+        @for (skill of student.skills; track skill) {
+          <span>{{ skill }}</span>
         }
 
-        @case ('Fail') {
-          <p class="fail">Fail</p>
+        @switch (student.result) {
+
+          @case ('Pass') {
+            <p class="pass">Pass</p>
+          }
+
+          @case ('Fail') {
+            <p class="fail">Fail</p>
+          }
+
+          @default {
+            <p>Result Not Available</p>
+          }
+
         }
 
-        @default {
-          <p>Result Not Available</p>
-        }
+      </div>
 
-      }
+    } @empty {
+      <h3>No Students Found!</h3>
+    }
 
-    </div>
-
-  } @empty {
-    <h3>No Students Found!</h3>
-  }
+  </div>
 
 } @else {
   <h3>Students List Hidden</h3>

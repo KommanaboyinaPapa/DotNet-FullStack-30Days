@@ -1,0 +1,36 @@
+h1 {
+  color: #212529;
+  margin-bottom: 25px;
+}
+
+.container {
+  width: 95%;
+  max-width: 1200px;
+  margin: auto;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead th {
+  padding: 15px;
+  white-space: nowrap;
+}
+
+tbody td {
+  padding: 14px;
+  vertical-align: middle;
+}
+
+tbody tr:hover td {
+  filter: brightness(0.95);
+}
+
+@media (max-width: 768px) {
+  table {
+    min-width: 750px;
+  }
+}

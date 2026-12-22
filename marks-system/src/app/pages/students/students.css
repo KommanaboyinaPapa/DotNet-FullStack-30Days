@@ -1,32 +1,81 @@
+
+.student-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  padding: 15px;
+}
+
 .student-card {
   border: 1px solid #ddd;
   padding: 20px;
-  margin: 15px 0;
   border-radius: 10px;
   background: #f9f9f9;
+  min-width: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .student-card img {
   border-radius: 50%;
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
 }
 
-.pass {
-  color: green;
-  font-weight: bold;
+.student-card h3 {
+  margin-top: 20px;
 }
 
-.fail {
-  color: red;
-  font-weight: bold;
-}
 .pass {
   color: green;
   background-color: lightgreen;
-  padding: 5px;
+  font-weight: bold;
+  padding: 8px;
+  border-radius: 5px;
 }
 
 .fail {
-  color: red;
+  color: darkred;
   background-color: pink;
-  padding: 5px;
+  font-weight: bold;
+  padding: 8px;
+  border-radius: 5px;
+}
+
+.pending {
+  color: #856404;
+  background-color: #fff3cd;
+  padding: 8px;
+  border-radius: 5px;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skills span {
+  background: #e3e3e3;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+.hidden-message {
+  text-align: center;
+  margin: 30px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .student-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .student-grid {
+    grid-template-columns: 1fr;
+  }
 }

@@ -1,0 +1,63 @@
+
+<h1 class="text-center fw-bold fst-italic my-4">
+  Student List
+</h1>
+
+<div class="container p-5">
+  <table class="table table-bordered table-striped">
+
+    <thead>
+      <tr>
+        <th class="bg-primary text-light border border-danger text-center">SINo</th>
+        <th class="bg-primary text-light border border-danger text-center">Name</th>
+        <th class="bg-primary text-light border border-danger text-center">Email</th>
+        <th class="bg-primary text-light border border-danger text-center">Rollno</th>
+        <th class="bg-primary text-light border border-danger text-center">PhoneNo</th>
+        <th class="bg-primary text-light border border-danger text-center">Marks</th>
+        <th class="bg-primary text-light border border-danger text-center">Result</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (index of allStudent; track index.id) {
+        <tr>
+          @switch (index.result) {
+
+            @case ('Pass') {
+              <td class="bg-success-subtle border border-dark text-center">{{index.id}}</td>
+              <td class="bg-success-subtle border border-dark">{{index.name}}</td>
+              <td class="bg-success-subtle border border-dark">{{index.email}}</td>
+              <td class="bg-success-subtle border border-dark">{{index.roleNo}}</td>
+              <td class="bg-success-subtle border border-dark">{{index.phoneNo}}</td>
+              <td class="bg-success-subtle border border-dark">{{index.marks}}</td>
+              <td class="bg-success-subtle border border-dark">{{index.result}}</td>
+            }
+
+            @case ('Fail') {
+              <td class="bg-danger-subtle border border-dark text-center">{{index.id}}</td>
+              <td class="bg-danger-subtle border border-dark">{{index.name}}</td>
+              <td class="bg-danger-subtle border border-dark">{{index.email}}</td>
+              <td class="bg-danger-subtle border border-dark">{{index.roleNo}}</td>
+              <td class="bg-danger-subtle border border-dark">{{index.phoneNo}}</td>
+              <td class="bg-danger-subtle border border-dark">{{index.marks}}</td>
+              <td class="bg-danger-subtle border border-dark">{{index.result}}</td>
+            }
+
+            @default {
+              <td colspan="7" class="bg-warning-subtle text-center">
+                Result Not Available
+              </td>
+            }
+          }
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="7" class="text-center">
+            No Students Found
+          </td>
+        </tr>
+      }
+    </tbody>
+
+  </table>
+</div>
