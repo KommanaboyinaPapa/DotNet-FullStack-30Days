@@ -1,0 +1,15 @@
+C:\Users\megha\OneDrive\Desktop\.NET-FullStack-30Days\CourierLogisticsManagementSystem\bin\Debug\net10.0\CourierLogisticsManagementSystem.exe
+C:\Users\megha\OneDrive\Desktop\.NET-FullStack-30Days\CourierLogisticsManagementSystem\bin\Debug\net10.0\CourierLogisticsManagementSystem.deps.json
+C:\Users\megha\OneDrive\Desktop\.NET-FullStack-30Days\CourierLogisticsManagementSystem\bin\Debug\net10.0\CourierLogisticsManagementSystem.runtimeconfig.json
+C:\Users\megha\OneDrive\Desktop\.NET-FullStack-30Days\CourierLogisticsManagementSystem\bin\Debug\net10.0\CourierLogisticsManagementSystem.dll
+C:\Users\megha\OneDrive\Desktop\.NET-FullStack-30Days\CourierLogisticsManagementSystem\bin\Debug\net10.0\CourierLogisticsManagementSystem.pdb
+C:\Users\megha\OneDrive\Desktop\.NET-FullStack-30Days\CourierLogisticsManagementSystem\obj\Debug\net10.0\CourierLogisticsManagementSystem.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\megha\OneDrive\Desktop\.NET-FullStack-30Days\CourierLogisticsManagementSystem\obj\Debug\net10.0\CourierLogisticsManagementSystem.AssemblyInfoInputs.cache
+C:\Users\megha\OneDrive\Desktop\.NET-FullStack-30Days\CourierLogisticsManagementSystem\obj\Debug\net10.0\CourierLogisticsManagementSystem.AssemblyInfo.cs
+C:\Users\megha\OneDrive\Desktop\.NET-FullStack-30Days\CourierLogisticsManagementSystem\obj\Debug\net10.0\CourierLogisticsManagementSystem.csproj.CoreCompileInputs.cache
+C:\Users\megha\OneDrive\Desktop\.NET-FullStack-30Days\CourierLogisticsManagementSystem\obj\Debug\net10.0\CourierLogisticsManagementSystem.sourcelink.json
+C:\Users\megha\OneDrive\Desktop\.NET-FullStack-30Days\CourierLogisticsManagementSystem\obj\Debug\net10.0\CourierLogisticsManagementSystem.dll
+C:\Users\megha\OneDrive\Desktop\.NET-FullStack-30Days\CourierLogisticsManagementSystem\obj\Debug\net10.0\refint\CourierLogisticsManagementSystem.dll
+C:\Users\megha\OneDrive\Desktop\.NET-FullStack-30Days\CourierLogisticsManagementSystem\obj\Debug\net10.0\CourierLogisticsManagementSystem.pdb
+C:\Users\megha\OneDrive\Desktop\.NET-FullStack-30Days\CourierLogisticsManagementSystem\obj\Debug\net10.0\CourierLogisticsManagementSystem.genruntimeconfig.cache
+C:\Users\megha\OneDrive\Desktop\.NET-FullStack-30Days\CourierLogisticsManagementSystem\obj\Debug\net10.0\ref\CourierLogisticsManagementSystem.dll
