@@ -1,0 +1,37 @@
+<h1 class="text-center bg-success text-white fw-bold fst-italic">Profile register</h1>
+
+<div class="container">
+  <form [formGroup]="profileForm" (ngSubmit)="handleProfileSubmit()" action="">
+
+    <div class="row">
+      <label for="">Name :</label>
+      <input class="form-control" type="text" formControlName="name" placeholder="Enter Name">
+    </div>
+    <div class="row">
+      <label for="">Email :</label>
+      <input class="form-control" type="email" formControlName="email" placeholder="Enter Email">
+    </div>
+    <div class="row">
+      <label for="">Age :</label>
+      <input class="form-control" type="number" formControlName="age" placeholder="18+">
+    </div>
+
+    <div formArrayName="skills" class="row">
+      @for (skill of profileForm.controls.skills.controls; track skill ;let i=$index) {
+      <div class="row">
+        <label for="">Skill {{i+1}}</label>
+        <div class="col">
+          <input class="form-control" type="text" [formControlName]="i" />
+        </div>
+        <div class="col">
+          <button class="btn btn-warning" type="button" (click)="removeSkill(i)">remove</button>
+        </div>
+      </div>
+      }
+    </div>
+
+    <button type="button" class="btn btn-primary" (click)="addSkill()">Add Skill</button>
+
+  </form>
+</div>
+

@@ -1,0 +1,117 @@
+
+<h2>Profile Registration Form</h2>
+
+<form [formGroup]="profileForm" (ngSubmit)="handleSubmit()">
+
+  <!-- Name -->
+  <div class="mb-3">
+    <label>Name:</label>
+    <input type="text"
+      class="form-control"
+      formControlName="name"
+      placeholder="Enter Name">
+
+    @if (profileForm.get('name')?.touched &&
+         profileForm.get('name')?.hasError('required')) {
+      <small class="text-danger">Name is required</small>
+    }
+
+    @if (profileForm.get('name')?.hasError('minlength')) {
+      <small class="text-danger">Minimum 3 characters required</small>
+    }
+
+    @if (profileForm.get('name')?.hasError('maxlength')) {
+      <small class="text-danger">Maximum 10 characters allowed</small>
+    }
+  </div>
+
+  <!-- Email -->
+  <div class="mb-3">
+    <label>Email:</label>
+    <input type="email"
+      class="form-control"
+      formControlName="email"
+      placeholder="Enter Email">
+
+    @if (profileForm.get('email')?.touched &&
+         profileForm.get('email')?.hasError('required')) {
+      <small class="text-danger">Email is required</small>
+    }
+
+    @if (profileForm.get('email')?.touched &&
+         profileForm.get('email')?.hasError('email')) {
+      <small class="text-danger">Enter valid email</small>
+    }
+  </div>
+
+  <!-- Age -->
+  <div class="mb-3">
+    <label>Age:</label>
+    <input type="number"
+      class="form-control"
+      formControlName="age"
+      placeholder="Enter Age">
+
+    @if (profileForm.get('age')?.touched &&
+         profileForm.get('age')?.hasError('required')) {
+      <small class="text-danger">Age is required</small>
+    }
+
+    @if (profileForm.get('age')?.hasError('min') ||
+         profileForm.get('age')?.hasError('max')) {
+      <small class="text-danger">Age must be between 1 and 100</small>
+    }
+  </div>
+
+  <!-- Skills -->
+  <div formArrayName="skills">
+
+    <label>Skills:</label>
+
+    @for (skill of getSkill().controls; track $index) {
+
+      <div class="row my-2">
+
+        <div class="col">
+          <input type="text"
+            class="form-control"
+            [formControlName]="$index"
+            placeholder="Enter Skill">
+        </div>
+
+        <div class="col-auto">
+          <button type="button"
+            class="btn btn-danger"
+            (click)="removeSkill($index)">
+            Remove
+          </button>
+        </div>
+
+      </div>
+
+    }
+
+    <button type="button"
+      class="btn btn-success my-2"
+      (click)="addSkill()">
+      Add Skill
+    </button>
+
+  </div>
+
+  <!-- Submit and Reset -->
+  <div class="my-3">
+
+    <button type="submit" class="btn btn-primary">
+      Submit
+    </button>
+
+    <button type="button"
+      class="btn btn-secondary"
+      (click)="profileForm.reset()">
+      Reset
+    </button>
+
+  </div>
+
+</form>
